@@ -1,0 +1,11 @@
+=== Independent Raw OR-Tools CP-SAT Cross-Check (No Symmetry Breaking) ===
+OR-Tools version: 9.15.6755
+Model: BoolVar per z in S^n(2r+1); for every x in S^n(r+1), sum_{d_L(x,z)<=r} v_z == 1
+
+[PASS] (3, 2) raw NO-SYM CP-SAT: OPTIMAL in 0.024s (vars=102, targets=38, |Omega|=10)
+[PASS] (4, 1) raw NO-SYM CP-SAT: OPTIMAL in 0.026s (vars=88, targets=32, |Omega|=14)
+[PASS] (4, 2) raw NO-SYM CP-SAT: INFEASIBLE in 0.289s (vars=360, targets=88)
+[PASS] (4, 3) raw NO-SYM CP-SAT: INFEASIBLE in 0.599s (vars=952, targets=192)
+[PASS] (5, 2) raw NO-SYM CP-SAT: INFEASIBLE in 1.433s (vars=1002, targets=170)
+
+ALL RAW CP-SAT CROSS-CHECKS PASSED.

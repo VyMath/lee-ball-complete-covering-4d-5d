@@ -1,0 +1,113 @@
+=== 1. Toolchain Versions ===
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+
+=== 2. Clean-Room Lake Build (lake build) ===
+info: LeeBallCompleteCovering4D: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+⚠ [8/25] Built Challenge (370ms)
+warning: Challenge.lean:69:8: declaration uses `sorry`
+warning: Challenge.lean:73:8: declaration uses `sorry`
+warning: Challenge.lean:77:8: declaration uses `sorry`
+✔ [11/25] Built Core (11s)
+✔ [14/25] Built Sanity_4_1 (3.6s)
+✔ [17/25] Built Proof_4_3 (11s)
+✔ [20/25] Built Proof_4_2 (43s)
+✔ [23/25] Built Solution (314ms)
+Build completed successfully (25 jobs).
+wall_seconds=55.38
+exit_code=0
+
+=== 3. Module & Import Audit (lean --deps-json) ===
+--- Challenge.lean ---
+{"imports":[{"errors":[],"result":{"imports":[{"importAll":false,"isExported":true,"isMeta":false,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":true,"module":"Init"}],"isModule":true}}]}
+--- Core.lean ---
+{"imports":[{"errors":[],"result":{"imports":[{"importAll":false,"isExported":true,"isMeta":false,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":true,"module":"Init"}],"isModule":true}}]}
+--- Sanity_4_1.lean ---
+{"imports":[{"errors":[],"result":{"imports":[{"importAll":false,"isExported":true,"isMeta":false,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":true,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":false,"module":"Core"}],"isModule":true}}]}
+--- Proof_4_2.lean ---
+{"imports":[{"errors":[],"result":{"imports":[{"importAll":false,"isExported":true,"isMeta":false,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":true,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":false,"module":"Core"}],"isModule":true}}]}
+--- Proof_4_3.lean ---
+{"imports":[{"errors":[],"result":{"imports":[{"importAll":false,"isExported":true,"isMeta":false,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":true,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":false,"module":"Core"}],"isModule":true}}]}
+--- Solution.lean ---
+{"imports":[{"errors":[],"result":{"imports":[{"importAll":false,"isExported":true,"isMeta":false,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":true,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":false,"module":"Core"},{"importAll":false,"isExported":true,"isMeta":false,"module":"Sanity_4_1"},{"importAll":false,"isExported":true,"isMeta":false,"module":"Proof_4_2"},{"importAll":false,"isExported":true,"isMeta":false,"module":"Proof_4_3"}],"isModule":true}}]}
+
+=== 4. Forbidden-Token Scan (Core, Sanity_4_1, Proof_4_2, Proof_4_3, Solution, Proof) ===
+CLEAN: 0 forbidden tokens in proof code.
+
+=== 5. Axiom & Signature Audit (lake env lean Proof.lean) ===
+LeeCompleteCovering4.exists_complete_covering_4_1 : ∃ Ω, LeeCompleteCovering4.IsCompleteCovering4 1 Ω
+LeeCompleteCovering4.no_complete_covering_4_2 : ¬∃ Ω, LeeCompleteCovering4.IsCompleteCovering4 2 Ω
+LeeCompleteCovering4.no_complete_covering_4_3 : ¬∃ Ω, LeeCompleteCovering4.IsCompleteCovering4 3 Ω
+'LeeCompleteCovering4.exists_complete_covering_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeeCompleteCovering4.no_complete_covering_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeeCompleteCovering4.no_complete_covering_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== 6. Independent Kernel Replay (lake env leanchecker Solution) ===
+leanchecker_exit_code=0
+
+=== 7. Clean-Room Sandboxed Multi-Kernel Lake Comparator (--paranoid --json) ===
+{"version": "0.1.0",
+ "sandboxed": true,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "kernel_reports":
+  {"nanoda":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "lean4lean":
+   {"output":
+    {"proc":
+     {"stdout":
+      "[anonymous]:thmDecl _private.Proof_4_2.0.LeeCompleteCovering4.check_4_2_3: lean4lean took 4662\n[anonymous]:thmDecl _private.Proof_4_2.0.LeeCompleteCovering4.check_4_2_2: lean4lean took 5018\n[anonymous]:thmDecl _private.Proof_4_2.0.LeeCompleteCovering4.check_4_2_0: lean4lean took 2237\n[anonymous]:thmDecl _private.Proof_4_2.0.LeeCompleteCovering4.check_4_2_1: lean4lean took 1285\n[anonymous]:thmDecl _private.Proof_4_3.0.LeeCompleteCovering4.check_4_3_1: lean4lean took 1095\n[anonymous]:thmDecl _private.Proof_4_3.0.LeeCompleteCovering4.check_4_3_0: lean4lean took 3705\n[anonymous]:thmDecl _private.Proof_4_3.0.LeeCompleteCovering4.check_4_3_2: lean4lean took 1185\nchecked 2090 declarations\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 2093 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout": "con-leche: accepted 2093 declarations (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 0.3s (index 0.0s), check 3.9s\ncon-leche: stats: check pool: 3.954s wall, 112 workers, 2094 records, busy 29.139s (6.5%); tail 3.911s after the last start, 112 busy then, 25.910s worker-time in it (5.9%)\ncon-leche: stats: peak RSS 0.62 GiB\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "export_challenge":
+
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "config":
+  {"theorem_names":
+   ["LeeCompleteCovering4.exists_complete_covering_4_1",
+    "LeeCompleteCovering4.no_complete_covering_4_2",
+    "LeeCompleteCovering4.no_complete_covering_4_3"],
+   "solution_module": "Solution",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "definition_names": [],
+   "challenge_module": "Challenge"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution":
+  {"output":
+   {"proc":
+    {"stdout": "Build completed successfully (17 jobs).\n", "stderr": ""}},
+   "judgement": "success"},
+  "build_challenge":
+  {"output":
+   {"proc":
+    {"stdout":
+     "⚠ [3/5] Replayed Challenge\nwarning: Challenge.lean:69:8: declaration uses `sorry`\nwarning: Challenge.lean:73:8: declaration uses `sorry`\nwarning: Challenge.lean:77:8: declaration uses `sorry`\nBuild completed successfully (5 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"}},
+ "judgement": "accepted"}
+comparator_wall_seconds=108.10
+comparator_exit_code=0

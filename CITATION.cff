@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use these Lean 4 formal proofs, symmetry-free CNF encodings, DRAT certificates, or verification scripts for complete coverings of Lee balls in Z^4 and Z^5, please cite this release as below."
+type: software
+title: "Complete Resolution of Lee-Ball Complete Coverings in Z^4 and Z^5 (Pure-Init Lean 4 Proofs and Symmetry-Free DRAT Certificates)"
+authors:
+  - family-names: Wang
+    given-names: Haotian
+abstract: >-
+  Complete resolution of the existence of complete coverings of Lee balls
+  B^n(r) in Z^4 and Z^5 for every radius r >= 2, settling the four remaining
+  open low-dimensional cases (4, 2), (4, 3), (5, 2), and (5, 3) from Jing Zhang
+  and Yue Zhou, "On the Existence of Complete Coverings of Lee Spheres"
+  (arXiv:2610.34805v1, Oct 26, 2026). Includes a pure-Init Lean 4.37.1
+  formalization of (4, 2), (4, 3), and a positive non-vacuity control at (4, 1)
+  directly from verbatim Definition 1.1 (zero sorry, zero native_decide,
+  standard axioms only), together with 100% symmetry-free DIMACS CNFs and
+  drat-trim 's VERIFIED' pure-RUP DRAT certificates (0 RAT lemmas) for all four
+  open pairs (4, 2), (4, 3), (5, 2), and (5, 3). Note on authorship:
+  mathematical search, SAT/DRAT certification, Lean 4 formalization, scripting,
+  and auditing were primarily performed autonomously by AI agents under human
+  project organization and maintenance by Haotian Wang; see AUTHORS.md.
+repository-code: "https://github.com/VyMath/lee-ball-complete-covering-4d-5d"
+version: 1.0.0
+date-released: 2027-01-01
+license: MIT
+keywords:
+  - Lee metric
+  - Lee sphere
+  - Lee ball
+  - complete covering
+  - optimal local structure
+  - Golomb-Welch conjecture
+  - coding theory
+  - Lean 4
+  - SAT
+  - DRAT certificate
+  - formal verification

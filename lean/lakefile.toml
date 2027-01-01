@@ -1,0 +1,32 @@
+name = "LeeBallCompleteCovering4D"
+version = "1.0.0"
+keywords = ["math", "combinatorics", "coding-theory", "lee-metric", "golomb-welch", "complete-covering"]
+defaultTargets = ["Core", "Sanity_4_1", "Proof_4_2", "Proof_4_3", "Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "Core"
+roots = ["Core"]
+
+[[lean_lib]]
+name = "Sanity_4_1"
+roots = ["Sanity_4_1"]
+
+[[lean_lib]]
+name = "Proof_4_2"
+roots = ["Proof_4_2"]
+
+[[lean_lib]]
+name = "Proof_4_3"
+roots = ["Proof_4_3"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

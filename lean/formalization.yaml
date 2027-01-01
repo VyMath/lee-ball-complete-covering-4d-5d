@@ -1,0 +1,218 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Nonexistence of Complete Coverings of Lee Balls in Z^4 (Pure-Init Lean 4 Formalization) and Complete Resolution in Z^4 and Z^5"
+  description: >-
+    Self-contained pure-Init Lean 4 (v4.37.1, zero Mathlib, standard axioms
+    only) formalization resolving the open 4-dimensional cases (n, r) = (4, 2)
+    and (4, 3) of complete coverings of Lee balls B^n(r) formulated in
+    Definition 1.1 of Jing Zhang and Yue Zhou, "On the Existence of Complete
+    Coverings of Lee Spheres" (arXiv:2610.34805v1, Oct 26, 2026), together with
+    a positive non-vacuity control at (4, 1) via the Golomb-Welch mod-9 lattice
+    using the identical IsCompleteCovering4 predicate on arbitrary predicates
+    Omega : Vec4 -> Prop. Scope limits: Lean 4 formally proves
+    exists_complete_covering_4_1, no_complete_covering_4_2, and
+    no_complete_covering_4_3 directly from verbatim Definition 1.1; the
+    complementary 5-dimensional open cases (5, 2) and (5, 3) are certified by
+    100% symmetry-free DIMACS CNFs and drat-trim 's VERIFIED' pure-RUP DRAT
+    certificates (0 RAT lemmas) audited from Definition 1.1, while r >= n is
+    cited from Spacapan (2007) / Zhang-Zhou Corollary 2.6 and (5, 4) follows
+    from Zhang-Zhou Lemma 4.2 + eq. (28) (6 * 170 = 1020 > 1002). Mathematical
+    search, refutation-tree construction, SAT/DRAT certification, Lean 4
+    formalization, verification scripting, and prior-art/technical auditing
+    were primarily performed autonomously by AI agents under human project
+    organization and maintenance; no external human mathematician peer review
+    has been conducted.
+  authors:
+    - "Haotian Wang"
+  license: "MIT"
+  responsible_maintainers:
+    - "Haotian Wang"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "cs.IT"
+  msc2020:
+    - "94B65"
+    - "52C22"
+    - "05B40"
+
+sources:
+  - title: "Complete Resolution of Lee-Ball Complete Coverings in Z^4 and Z^5 (Lean 4 Formal Proofs and Symmetry-Free DRAT Certificates)"
+    authors:
+      - "Haotian Wang"
+    id: "https://github.com/VyMath/lee-ball-complete-covering-4d-5d"
+    type: "original-proof"
+    location: "https://github.com/VyMath/lee-ball-complete-covering-4d-5d"
+    relationship: "other"
+    note: >-
+      AI-agent-developed pure-Init Lean 4.37.1 formalization of (4, 1), (4, 2),
+      and (4, 3) and symmetry-free DRAT-certified resolution of (4, 2), (4, 3),
+      (5, 2), and (5, 3), organized and maintained by Haotian Wang (listed per
+      Leiden/Palomar human-responsibility policy). Across 12 searched channels
+      up to 2027-01-01 UTC, no prior resolution of complete coverings of B^n(r)
+      for (4, 2), (4, 3), (5, 2), or (5, 3) was located. Note that recent
+      global-tiling preprints (Chen, Huang, and Luo, arXiv:2610.33983v1 and
+      arXiv:2610.34291v1, Oct 25, 2026) address global translational tilings of
+      Z^n (Golomb-Welch), which do not imply nonexistence of local complete
+      coverings (as shown by Zhang-Zhou Theorem 3.2 at (3, 2)).
+    license: "MIT"
+
+  - title: "On the Existence of Complete Coverings of Lee Spheres"
+    authors:
+      - "Jing Zhang"
+      - "Yue Zhou"
+    id: "arXiv:2610.34805"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.34805 (v1, October 26, 2026)"
+    relationship: "other"
+    note: >-
+      Introduces Definition 1.1 (complete covering of B^n(r)), proves existence
+      for n = 2 (Theorem 3.1) and (3, 2) (Theorem 3.2), and nonexistence for
+      r >= n (Corollary 2.6, from Spacapan 2007) and large n >= 8 (Theorem 1.3;
+      Lemma 4.2 + eq. (28) also excludes (5, 4)). Leaves (4, 2), (4, 3), (5, 2),
+      and (5, 3) open.
+    author_endorsement: "not-contacted"
+
+  - title: "Optimal Lee-type local structures in Cartesian products of cycles and paths"
+    authors:
+      - "Simon Spacapan"
+    id: "doi:10.1137/050642348"
+    type: "paper"
+    location: "SIAM Journal on Discrete Mathematics 21(3) (2007), 750-762"
+    relationship: "background"
+    note: >-
+      Cited externally (via Zhang-Zhou Corollary 2.6) for r >= n, which combines
+      with our Lean-certified (4, 2) and (4, 3) theorems to rule out complete
+      coverings of B^4(r) for all r >= 2.
+    author_endorsement: "not-contacted"
+
+  - title: "The Golomb-Welch conjecture for arbitrary centre sets"
+    authors:
+      - "Bocong Chen"
+      - "Jing Huang"
+      - "Gaojun Luo"
+    id: "arXiv:2610.34291"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.34291 (v1, October 25, 2026)"
+    relationship: "background"
+    note: >-
+      Addresses global translational tilings of Z^n by Lee balls for n >= 3,
+      r >= 2 (accompanied by lattice-tiling preprint arXiv:2610.33983v1 and
+      Lean 4.35.0 formalization github.com/tfyf103/golomb-welch-lean). Global
+      tiling nonexistence is strictly weaker than local complete-covering
+      nonexistence (e.g., (3, 2) admits a complete covering despite having no
+      tiling).
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves three headline theorems directly from verbatim Definition 1.1 of
+    arXiv:2610.34805v1 in pure Init (zero Mathlib, standard axioms only):
+    (1) LeeCompleteCovering4.exists_complete_covering_4_1 (positive non-vacuity
+    control via the Golomb-Welch mod-9 lattice in Z^4);
+    (2) LeeCompleteCovering4.no_complete_covering_4_2 (568-node canonicalized
+    exact-cover refutation tree across 4 B_4-canonical roots);
+    (3) LeeCompleteCovering4.no_complete_covering_4_3 (66-node canonicalized
+    exact-cover refutation tree across 3 B_4-canonical roots).
+    Not formalized in Lean: the 5-dimensional cases (5, 2) and (5, 3) (which
+    are certified by 100% symmetry-free DIMACS CNFs and drat-trim 's VERIFIED'
+    pure-RUP DRAT certificates with 0 RAT lemmas), the external r >= n theorem
+    of Spacapan (2007) / Zhang-Zhou Corollary 2.6, and the elementary (5, 4)
+    counting contradiction 6 * L_3 = 1020 > 1002 = L_5 from Zhang-Zhou
+    Lemma 4.2 + eq. (28) (also independently confirmed UNSAT by SAT).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "AI coding and theorem-proving agents (autonomous exploration, tree search, SAT/DRAT certification, and Lean 4 formalization; exact per-lemma model logs not archived)"
+      framework: "Autonomous AI-agent mathematical exploration, canonical exact-cover refutation search, CaDiCaL/drat-trim/CP-SAT certification, Lean 4 formalization, and independent zero-trust agent auditing"
+      tool_setup: >-
+        Lean 4 (v4.37.1, pure Init without Mathlib), Lake 5.0.0, Lake Comparator
+        (--paranoid across Lean default, Lean paranoid, nanoda, lean4lean,
+        con-ron, and con-leche kernels), CaDiCaL 2.1.3, drat-trim, OR-Tools
+        CP-SAT, and standalone zero-dependency Python 3 verification scripts.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux and macOS build environments"
+      prompting_notes: >-
+        Mathematical exploration, refutation-tree construction, CNF/DRAT
+        certification, Lean 4 formalization, verification scripting, and
+        prior-art/technical auditing were primarily performed autonomously by AI
+        agents. Haotian Wang organized and maintained the repository and public
+        release and does not claim manual human derivation or human
+        mathematician peer review; see AUTHORS.md.
+  spend_usd: "not tracked"
+  notes: >-
+    Verified by the Lean 4.37.1 kernel (0 sorry, 0 admit, 0 native_decide,
+    standard axioms [propext, Classical.choice, Quot.sound] only), Lake
+    Comparator (--paranoid across 6 independent kernels), symmetry-free
+    drat-trim ('s VERIFIED', 0 RAT lemmas) for all 4 open pairs (4, 2), (4, 3),
+    (5, 2), (5, 3), and an independent zero-dependency Python 3 audit suite.
+    No external human mathematician peer review has been performed.
+
+fidelity:
+  divergences: >-
+    None on the 4-dimensional statement: Challenge.lean and Core.lean encode
+    Definition 1.1 of arXiv:2610.34805v1 verbatim on arbitrary predicates
+    Omega : Vec4 -> Prop with no finiteness, decidability, or symmetry
+    assumptions. Non-vacuity of IsCompleteCovering4 is formally certified by
+    exists_complete_covering_4_1 on the exact same predicate. Scope boundary:
+    the Lean 4 project proves (4, 1), (4, 2), and (4, 3); the extension to all
+    r >= 2 in Z^4 invokes Spacapan (2007) / Zhang-Zhou Corollary 2.6, and the
+    5-dimensional resolution relies on audited symmetry-free DRAT certificates
+    for (5, 2) and (5, 3), Zhang-Zhou Lemma 4.2 + eq. (28) for (5, 4), and
+    Corollary 2.6 for r >= 5.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Independent zero-trust AI-agent audit verifying: (1) verbatim fidelity of
+    Challenge.lean and Core.lean against the TeX source of arXiv:2610.34805v1
+    Definition 1.1 (also correcting minor lemma-number citations from source
+    drafts to exact TeX numbering: Proposition 2.4, Corollary 2.6, Lemma 4.2);
+    (2) 12-platform prior-art audit dated 2027-01-01 UTC; (3) clean-room
+    lake build, #print axioms, leanchecker, and 6-kernel Lake Comparator
+    (--paranoid) acceptance; (4) byte-for-byte CNF regeneration, clause-by-clause
+    soundness audit directly from d_L(x, z) <= r, and clean-room drat-trim
+    ('s VERIFIED', 0 RAT lemmas) replay on all 4 symmetry-free DRAT proofs.
+    No external human mathematician peer review has occurred.
+
+alignment:
+  namespace: "LeeCompleteCovering4"
+  statements:
+    - source: "Positive non-vacuity control (4, 1) (Golomb-Welch 1970 mod-9 lattice) in RESULTS.md"
+      lean: "LeeCompleteCovering4.exists_complete_covering_4_1"
+      module: "Solution"
+      status: "proved"
+      note: "Proves non-vacuity of verbatim Definition 1.1 predicate IsCompleteCovering4."
+    - source: "Theorem 1 (4D, r = 2) in RESULTS.md: No complete covering of B^4(2) in Z^4"
+      lean: "LeeCompleteCovering4.no_complete_covering_4_2"
+      module: "Solution"
+      status: "proved"
+      note: "Pure-Init Lean 4.37.1 proof via B_4 canonical root reduction and 568-node conflict-witness refutation trees (standard axioms only)."
+    - source: "Theorem 1 (4D, r = 3) in RESULTS.md: No complete covering of B^4(3) in Z^4"
+      lean: "LeeCompleteCovering4.no_complete_covering_4_3"
+      module: "Solution"
+      status: "proved"
+      note: "Pure-Init Lean 4.37.1 proof via B_4 canonical root reduction and 66-node conflict-witness refutation trees (standard axioms only)."
+
+acknowledgements: >-
+  Lean 4 community; Jing Zhang and Yue Zhou for formulating the complete
+  covering problem (arXiv:2610.34805v1); Simon Spacapan for optimal local
+  structures in products of cycles; CaDiCaL, drat-trim, and OR-Tools
+  developers; Palomar and Comparator maintainers (Lean kernel, NanoDa,
+  lean4lean, con-ron, con-leche).

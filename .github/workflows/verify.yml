@@ -1,0 +1,55 @@
+name: Verify Lean 4 Proofs, Symmetry-Free CNFs, and DRAT Certificates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.37.1
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build pure-Init Lean 4.37.1 Lake project
+        working-directory: lean
+        run: |
+          lean --version
+          lake --version
+          lake build
+      - name: Audit axioms, signatures, forbidden tokens, and leanchecker
+        working-directory: lean
+        run: |
+          lake env lean Proof.lean | tee /tmp/lean_proof.out
+          grep -Fx "'LeeCompleteCovering4.exists_complete_covering_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/lean_proof.out
+          grep -Fx "'LeeCompleteCovering4.no_complete_covering_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/lean_proof.out
+          grep -Fx "'LeeCompleteCovering4.no_complete_covering_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/lean_proof.out
+          lake env leanchecker Solution
+
+  verify-sat-and-drat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify SHA-256 checksums
+        run: sha256sum -c SHA256SUMS
+      - name: Verify byte-for-byte symmetry-free CNF regeneration
+        run: |
+          python3 sat/build_cnf.py --out-dir /tmp/regen_cnfs
+          for f in n3_r2_nosym_ctrl.cnf n4_r1_nosym_ctrl.cnf n4_r2_nosym.cnf n4_r3_nosym.cnf n5_r2_nosym.cnf n5_r3_nosym.cnf; do
+            cmp -s "sat/$f" "/tmp/regen_cnfs/$f"
+          done
+      - name: Build drat-trim and run full independent verifier on all 4 DRAT certificates
+        run: |
+          sudo apt-get update && sudo apt-get install -y zstd gcc
+          git clone --depth 1 https://github.com/marijnheule/drat-trim.git /tmp/drat-trim-src
+          gcc /tmp/drat-trim-src/drat-trim.c -std=gnu99 -O2 -o /tmp/drat-trim-src/drat-trim
+          python3 scripts/verify_all.py --drat-trim /tmp/drat-trim-src/drat-trim

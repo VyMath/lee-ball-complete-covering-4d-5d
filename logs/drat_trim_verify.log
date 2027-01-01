@@ -1,0 +1,62 @@
+=== Clean-Room drat-trim Verification of All 4 Symmetry-Free DRAT Certificates ===
+Date: 2027-01-01T16:26:36Z
+Tool: drat-trim (marijnheule/drat-trim)
+*** zstd command line interface 64-bits v1.4.8, by Yann Collet ***
+
+--- (4, 2) n4_r2_nosym ---
+cnf_sha256:  4678438807608bacbe04d4b43acd9c768e38513e1f037dce6c120d33d3da2a48
+zst_sha256:  9f542e6aac3d9c53b2b9f245483de51823259718d0dd8c7d6be89f30ce12caa6 (61850 bytes)
+drat_sha256: ccc252eae66be26082e22988e9c5d8081507a1e38d0e2d741762ba9f3e92d8a0 (367540 bytes)
+c parsing input formula with 360 variables and 10320 clauses
+c finished parsing
+c detected empty clause; start verification via backward checking
+c 6279 of 10320 clauses in core
+c 1950 of 2889 lemmas in core using 66726 resolution steps
+c 0 RAT lemmas in core; 933 redundant literals in core lemmas
+s VERIFIED
+c verification time: 0.195 seconds
+drat_trim_wall_seconds=0.229
+
+--- (4, 3) n4_r3_nosym ---
+cnf_sha256:  7a16747cb5461100233ac0632175f3ff21e9d78908e30473d8f93d0958479c03
+zst_sha256:  658d8576572c6e7a2b2f49ea60461f4e8cb6b404bc34bd62dd9e5e6d5c83485e (13301 bytes)
+drat_sha256: 45b3e17953a19262b7f7af3b51bfe8639cfb3ed3a08e82114b9d76f601669b23 (93891 bytes)
+c parsing input formula with 952 variables and 74808 clauses
+c finished parsing
+c detected empty clause; start verification via backward checking
+c 8592 of 74808 clauses in core
+c 571 of 1324 lemmas in core using 29539 resolution steps
+c 0 RAT lemmas in core; 456 redundant literals in core lemmas
+s VERIFIED
+c verification time: 0.222 seconds
+drat_trim_wall_seconds=0.250
+
+--- (5, 2) n5_r2_nosym ---
+cnf_sha256:  d6e8d557471ca5d0e4a2849f37a934429940d917fe10cf8a84cab601c57d5033
+zst_sha256:  c2340b5df051cedf9bd3ded9c04c6a046e65db932817458e17995f35e2d3892e (11697019 bytes)
+drat_sha256: 59799ac7607e9e79d40bb7f190a0db06c79443f8908fbdd88d18b21b4b70cc6f (90444352 bytes)
+c parsing input formula with 1002 variables and 59570 clauses
+c finished parsing
+c detected empty clause; start verification via backward checking
+c 55746 of 59570 clauses in core
+c 243036 of 355715 lemmas in core using 13361917 resolution steps
+c 0 RAT lemmas in core; 208326 redundant literals in core lemmas
+s VERIFIED
+c verification time: 23.415 seconds
+drat_trim_wall_seconds=23.466
+
+--- (5, 3) n5_r3_nosym ---
+cnf_sha256:  878aecc3c10645e32582afc3ac4d4c8a6b7d64fdbc573d5aac6982a537ca1d41
+zst_sha256:  11baff53f5215f22efc5425c55228a19b0200e4a97e4caf485a808356c44d6b0 (3864872 bytes)
+drat_sha256: e753928c4efeeaacbecc6007fc130c95fd2d98df26a015e7088953ee383bba37 (46322939 bytes)
+c parsing input formula with 3530 variables and 777890 clauses
+c finished parsing
+c detected empty clause; start verification via backward checking
+c 296998 of 777890 clauses in core
+c 47609 of 79218 lemmas in core using 4523976 resolution steps
+c 0 RAT lemmas in core; 126025 redundant literals in core lemmas
+s VERIFIED
+c verification time: 8.604 seconds
+drat_trim_wall_seconds=8.640
+
+ALL 4 SYMMETRY-FREE DRAT CERTIFICATES: s VERIFIED (0 RAT lemmas in core).

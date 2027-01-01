@@ -1,0 +1,28 @@
+=== Stage 1: Positive Witness Controls (Verbatim Definition 1.1) ===
+  [PASS] Zhang-Zhou Thm 3.2 (3,2): |Omega|=10, verified Def 1.1(i)-(ii) on all 78 outward (y,u) pairs covering all 38 points of S^3(3)
+  [PASS] Zhang-Zhou Thm 3.2 non-extendability: all 25 candidate centers covering (-2,-1,-1) collide with B^3(2) or Omega
+  [PASS] Golomb-Welch mod-9 (4,1): |Omega|=14, verified Def 1.1(i)-(ii) on all 56 outward (y,u) pairs covering all 32 points of S^4(2)
+  [PASS] (3,2) control CNF: witness satisfies all 1130 clauses of n3_r2_nosym_ctrl.cnf
+  [PASS] (4,1) control CNF: witness satisfies all 560 clauses of n4_r1_nosym_ctrl.cnf
+
+=== Stage 2: Lee-Shell Cardinalities & Zhang-Zhou Analytical Criteria ===
+  [PASS] Exact shell cardinalities |S^n(t)| match eq. (10) across n in {3,4,5}
+  [PASS] (5,4) analytical exclusion (Lemma 4.2 + eq. (28)): 6 * L_3 = 6 * 170 = 1020 > 1002 = L_5
+  [PASS] (4,2) confirmed OPEN in arXiv:2610.34805v1 (|S(3)|=88, |S(5)|=360, (n+1)*L_{r-1}=40 <= 88)
+  [PASS] (4,3) confirmed OPEN in arXiv:2610.34805v1 (|S(4)|=192, |S(7)|=952, (n+1)*L_{r-1}=160 <= 192)
+  [PASS] (5,2) confirmed OPEN in arXiv:2610.34805v1 (|S(3)|=170, |S(5)|=1002, (n+1)*L_{r-1}=60 <= 170)
+  [PASS] (5,3) confirmed OPEN in arXiv:2610.34805v1 (|S(4)|=450, |S(7)|=3530, (n+1)*L_{r-1}=300 <= 450)
+
+=== Stage 3: Clause-by-Clause Symmetry-Free CNF Audit (Definition 1.1) ===
+  [PASS] (4,2) n4_r2_nosym.cnf: 360 vars, 88 pos + 10232 neg + 0 other clauses; 100% sound from Def 1.1; sha256=4678438807608bac... (0.40s)
+  [PASS] (4,3) n4_r3_nosym.cnf: 952 vars, 192 pos + 74616 neg + 0 other clauses; 100% sound from Def 1.1; sha256=7a16747cb5461100... (1.73s)
+  [PASS] (5,2) n5_r2_nosym.cnf: 1002 vars, 170 pos + 59400 neg + 0 other clauses; 100% sound from Def 1.1; sha256=d6e8d557471ca5d0... (0.95s)
+  [PASS] (5,3) n5_r3_nosym.cnf: 3530 vars, 450 pos + 777440 neg + 0 other clauses; 100% sound from Def 1.1; sha256=878aecc3c10645e3... (13.08s)
+
+=== Stage 4: Lean 4.37.1 Source & Parity Audit ===
+  [PASS] Zero forbidden tokens across Core, Sanity_4_1, Proof_4_2, Proof_4_3, Solution, Proof
+  [PASS] Challenge.lean and Core.lean share verbatim Definition 1.1 declarations
+  [PASS] lean/Proof_4_2.lean: 568 refutation nodes, 8633 verified conflict-witness prunes
+  [PASS] lean/Proof_4_3.lean: 66 refutation nodes, 1959 verified conflict-witness prunes
+
+ALL VERIFICATION STAGES PASSED in 16.45s.

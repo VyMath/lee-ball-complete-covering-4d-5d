@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LeeCompleteCovering4.exists_complete_covering_4_1",
+    "LeeCompleteCovering4.no_complete_covering_4_2",
+    "LeeCompleteCovering4.no_complete_covering_4_3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
