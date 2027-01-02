@@ -1,0 +1,25 @@
+{
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "title": "Complete Resolution of Lee-Ball Complete Coverings in Z^4 and Z^5 (Pure-Init Lean 4 Proofs and Symmetry-Free DRAT Certificates)",
+  "creators": [
+    {
+      "name": "Wang, Haotian"
+    }
+  ],
+  "description": "AI-driven mathematical discovery and formal/computational verification archive. Main result: Complete nonexistence of complete coverings of the Lee ball B^n(r) for all r>=2 in Z^4 ((4,2),(4,3) newly proved) and all r>=2 in Z^5 ((5,2),(5,3) newly proved; (5,4) via Lemma 4.2 + eq. 28), implying toroidal nonexistence via Prop. 2.4(ii). Prior art and context: arXiv:2610.34805v1 (open cases (4,2),(4,3),(5,2),(5,3)); global Golomb-Welch tiling works (arXiv:2610.33983v1, 2610.34291v1, tfyf103/golomb-welch-lean) explicitly distinguished. Verification scope: Pure-Init Lean 4.37.1 (6-kernel accepted) proves 4D ((4,1) control + (4,2),(4,3) UNSAT); 4/4 symmetry-free drat-trim s VERIFIED (0 RAT lemmas) + CP-SAT cross-check. Limitations: Dimensions n>=6 (2<=r<n) remain open; 5D UNSAT certificates are verified by drat-trim outside Lean. Attribution: mathematical discovery, proof construction, formalization, coding, and auditing were primarily performed by AI agents organized and maintained by Haotian Wang (VyMath); no external human mathematician peer review.",
+  "keywords": [
+    "Lee metric",
+    "Lee sphere",
+    "Lee ball",
+    "complete covering",
+    "optimal local structure",
+    "Golomb-Welch conjecture",
+    "coding theory",
+    "Lean 4",
+    "SAT",
+    "DRAT certificate"
+  ],
+  "notes": "GitHub repository: https://github.com/VyMath/lee-ball-complete-covering-4d-5d. Public release history (UTC): v1.0.0 (2027-01-01T16:32:52Z); v1.0.1 (2027-01-02T08:14:20Z). Search-scoped prior-art audit: 12-platform audit incl. arXiv TeX, Zenodo, GitHub, Palomar, Hexagon (2027-01-01/02 UTC). Software Heritage archival queue: Accepted / pending ingestion: #2828384 (2027-01-02T07:54Z). DigiCert RFC 3161 latest release timestamp: Jan  2 08:22:08 2027 GMT (DigiCert TSA, openssl verify OK; v1.0.1 7d1d42b5)."
+}
